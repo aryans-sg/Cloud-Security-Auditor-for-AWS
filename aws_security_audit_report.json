@@ -1,0 +1,176 @@
+{
+  "audit_metadata": {
+    "account_id": "849201938102",
+    "account_alias": "fintech-cloud-prod",
+    "region": "ap-south-1",
+    "timestamp": "2026-11-22 18:38:30 UTC",
+    "framework": "CIS AWS Foundations Benchmark v3.0",
+    "auditor": "Vishwajit Rawlo (CIS102)"
+  },
+  "summary_metrics": {
+    "total_controls_evaluated": 13,
+    "non_compliant_count": 11,
+    "compliant_count": 2,
+    "critical_findings": 4,
+    "high_findings": 5,
+    "medium_findings": 2
+  },
+  "findings": [
+    {
+      "control_id": "CIS-1.5",
+      "control_name": "Root Account MFA Enforcement",
+      "service": "IAM",
+      "severity": "CRITICAL",
+      "resource_id": "root",
+      "resource_name": "AWS Account Root User",
+      "is_compliant": false,
+      "description": "The root account possesses unrestricted superuser cloud permissions.",
+      "evidence": "Root MFA: DISABLED (Immediate Triage)",
+      "remediation": "Enable hardware security key (FIDO2) or virtual authenticator app on root account."
+    },
+    {
+      "control_id": "CIS-1.14",
+      "control_name": "IAM Access Key 90-Day Rotation",
+      "service": "IAM",
+      "severity": "MEDIUM",
+      "resource_id": "AKIAJEXAMPLE2",
+      "resource_name": "deployer-ci-bot (AKIAJEXAMPLE2)",
+      "is_compliant": false,
+      "description": "Access key age is 145 days, exceeding maximum recommended 90-day lifespan.",
+      "evidence": "Key AKIAJEXAMPLE2 age: 145 days (Threshold: 90).",
+      "remediation": "Issue replacement access key and revoke previous key pair."
+    },
+    {
+      "control_id": "CIS-1.10",
+      "control_name": "IAM Console User MFA Enforcement",
+      "service": "IAM",
+      "severity": "HIGH",
+      "resource_id": "iam-user-contractor-dev",
+      "resource_name": "contractor-dev",
+      "is_compliant": false,
+      "description": "User has AWS Management Console login enabled without secondary factor authentication.",
+      "evidence": "Console login password enabled; MFA Active: False.",
+      "remediation": "Apply IAM conditional policy enforcing aws:MultiFactorAuthPresent."
+    },
+    {
+      "control_id": "CIS-2.1.1",
+      "control_name": "S3 Bucket Server-Side Encryption at Rest",
+      "service": "S3",
+      "severity": "INFO",
+      "resource_id": "fintech-core-prod-database-backups",
+      "resource_name": "s3://fintech-core-prod-database-backups",
+      "is_compliant": true,
+      "description": "Bucket enforces default server-side encryption.",
+      "evidence": "Encryption algorithm: aws:kms",
+      "remediation": "Maintain existing configuration."
+    },
+    {
+      "control_id": "CIS-2.1.5",
+      "control_name": "S3 Block Public Access Enforcement",
+      "service": "S3",
+      "severity": "HIGH",
+      "resource_id": "company-public-assets-static-cdn",
+      "resource_name": "s3://company-public-assets-static-cdn",
+      "is_compliant": false,
+      "description": "Bucket public access controls are not fully engaged, risking unintended exposure.",
+      "evidence": "BlockPublicAccess: False (Potential public data leakage)",
+      "remediation": "Enable S3 Block Public Access (all 4 flags) via AWS Console or CLI."
+    },
+    {
+      "control_id": "CIS-2.1.1",
+      "control_name": "S3 Bucket Server-Side Encryption at Rest",
+      "service": "S3",
+      "severity": "INFO",
+      "resource_id": "company-public-assets-static-cdn",
+      "resource_name": "s3://company-public-assets-static-cdn",
+      "is_compliant": true,
+      "description": "Bucket enforces default server-side encryption.",
+      "evidence": "Encryption algorithm: AES256",
+      "remediation": "Maintain existing configuration."
+    },
+    {
+      "control_id": "CIS-2.1.1",
+      "control_name": "S3 Bucket Server-Side Encryption at Rest",
+      "service": "S3",
+      "severity": "HIGH",
+      "resource_id": "internal-compliance-audit-logs-2026",
+      "resource_name": "s3://internal-compliance-audit-logs-2026",
+      "is_compliant": false,
+      "description": "Objects deposited into this bucket are stored unencrypted at the storage volume tier.",
+      "evidence": "Encryption: None (Violates data confidentiality standard)",
+      "remediation": "Enable default bucket encryption with AES256 or AWS KMS key."
+    },
+    {
+      "control_id": "CIS-5.2",
+      "control_name": "Unrestricted Remote Management Ingress (SSH)",
+      "service": "VPC/EC2",
+      "severity": "CRITICAL",
+      "resource_id": "sg-01a4bc89ef0123456",
+      "resource_name": "bastion-host-dmz-sg (sg-01a4bc89ef0123456)",
+      "is_compliant": false,
+      "description": "Security group permits worldwide internet ingress to SSH port 22.",
+      "evidence": "0.0.0.0/0 allowed on port 22/tcp (Brute force target)",
+      "remediation": "Restrict inbound rules to trusted bastion IP or utilize AWS SSM Session Manager."
+    },
+    {
+      "control_id": "CIS-5.2",
+      "control_name": "Unrestricted Remote Management Ingress (RDP)",
+      "service": "VPC/EC2",
+      "severity": "CRITICAL",
+      "resource_id": "sg-09948271635489012",
+      "resource_name": "legacy-win-rdp-sg (sg-09948271635489012)",
+      "is_compliant": false,
+      "description": "Security group allows worldwide internet ingress to Windows RDP port 3389.",
+      "evidence": "0.0.0.0/0 allowed on port 3389/tcp",
+      "remediation": "Remove 0.0.0.0/0 ingress; restrict to corporate gateway CIDRs."
+    },
+    {
+      "control_id": "CIS-2.2.1",
+      "control_name": "EBS Volume Encryption at Rest",
+      "service": "EBS",
+      "severity": "HIGH",
+      "resource_id": "vol-0fedcba9876543210",
+      "resource_name": "EBS Volume vol-0fedcba9876543210",
+      "is_compliant": false,
+      "description": "Storage volume contains unencrypted data blocks, failing data-at-rest protection standards.",
+      "evidence": "Volume vol-0fedcba9876543210 size: 500GB; Encrypted: False",
+      "remediation": "Enable default EBS encryption across account region and re-encrypt root/data volumes."
+    },
+    {
+      "control_id": "CIS-2.3.1",
+      "control_name": "RDS Database Internet Public Accessibility",
+      "service": "RDS",
+      "severity": "CRITICAL",
+      "resource_id": "dev-analytics-reporting-db",
+      "resource_name": "RDS Instance dev-analytics-reporting-db",
+      "is_compliant": false,
+      "description": "Relational database endpoint has public IP addressing and is resolvable over public internet.",
+      "evidence": "Database dev-analytics-reporting-db is exposed publicly on internet",
+      "remediation": "Disable public accessibility flag; place instance in isolated DB subnet group."
+    },
+    {
+      "control_id": "CIS-2.3.1",
+      "control_name": "RDS Storage Volume Encryption at Rest",
+      "service": "RDS",
+      "severity": "HIGH",
+      "resource_id": "dev-analytics-reporting-db",
+      "resource_name": "RDS Instance dev-analytics-reporting-db",
+      "is_compliant": false,
+      "description": "Underlying database storage volume lacks cryptographic KMS encryption at rest.",
+      "evidence": "StorageEncrypted: False",
+      "remediation": "Migrate database to encrypted storage volume using AWS KMS."
+    },
+    {
+      "control_id": "CIS-2.3.2",
+      "control_name": "RDS Automated Backup Retention Period",
+      "service": "RDS",
+      "severity": "MEDIUM",
+      "resource_id": "dev-analytics-reporting-db",
+      "resource_name": "RDS Instance dev-analytics-reporting-db",
+      "is_compliant": false,
+      "description": "Disaster recovery automated backup window is below baseline compliance requirements.",
+      "evidence": "Retention period: 0 days (Requires >= 7 days)",
+      "remediation": "Set automated backup retention window to at least 7-14 days."
+    }
+  ]
+}

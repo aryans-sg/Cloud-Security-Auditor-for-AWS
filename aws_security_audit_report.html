@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AWS Cloud Security Audit Report</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #020617; color: #f8fafc; margin: 0; padding: 24px; }
+        .container { max-width: 1200px; margin: auto; }
+        .header { background: #0f172a; padding: 24px; border-radius: 12px; border: 1px solid #1e293b; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .card { background: #0f172a; border: 1px solid #1e293b; padding: 20px; border-radius: 12px; text-align: center; }
+        .card-val { font-size: 32px; font-weight: bold; margin-top: 8px; }
+        table { width: 100%; border-collapse: collapse; background: #0f172a; border-radius: 12px; overflow: hidden; border: 1px solid #1e293b; }
+        th { background: #1e293b; color: #94a3b8; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; padding: 12px; text-align: left; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1 style="margin: 0; font-size: 24px; color: #ffffff;">🛡️ AWS Cloud Security Audit Report</h1>
+                <p style="margin: 4px 0 0 0; color: #94a3b8; font-size: 13px;">CIS AWS Foundations Benchmark v3.0 Evaluation • Auditor: Vishwajit Rawlo (CIS102)</p>
+            </div>
+            <div style="text-align: right; font-size: 12px; color: #94a3b8;">
+                Account: <strong>849201938102 (fintech-cloud-prod)</strong><br>
+                Generated: 2026-11-22 18:38:30 UTC
+            </div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div style="font-size: 12px; color: #94a3b8;">Compliance Score</div>
+                <div class="card-val" style="color: #10b981;">15%</div>
+            </div>
+            <div class="card">
+                <div style="font-size: 12px; color: #94a3b8;">Critical Findings</div>
+                <div class="card-val" style="color: #ef4444;">4</div>
+            </div>
+            <div class="card">
+                <div style="font-size: 12px; color: #94a3b8;">High Findings</div>
+                <div class="card-val" style="color: #f97316;">5</div>
+            </div>
+            <div class="card">
+                <div style="font-size: 12px; color: #94a3b8;">Total Audited Controls</div>
+                <div class="card-val" style="color: #38bdf8;">13</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Severity</th>
+                    <th>CIS Control</th>
+                    <th>Security Check & Service</th>
+                    <th>Resource Target</th>
+                    <th>Status</th>
+                    <th>Evidence & Remediation Guidance</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">CRITICAL</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-1.5</td>
+                <td style="padding: 12px;"><strong>Root Account MFA Enforcement</strong><br><small style="color:#64748b;">IAM</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">AWS Account Root User</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">Root MFA: DISABLED (Immediate Triage)<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Enable hardware security key (FIDO2) or virtual authenticator app on root account.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #eab308;">MEDIUM</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-1.14</td>
+                <td style="padding: 12px;"><strong>IAM Access Key 90-Day Rotation</strong><br><small style="color:#64748b;">IAM</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">deployer-ci-bot (AKIAJEXAMPLE2)</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">Key AKIAJEXAMPLE2 age: 145 days (Threshold: 90).<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Issue replacement access key and revoke previous key pair.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #f97316;">HIGH</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-1.10</td>
+                <td style="padding: 12px;"><strong>IAM Console User MFA Enforcement</strong><br><small style="color:#64748b;">IAM</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">contractor-dev</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">Console login password enabled; MFA Active: False.<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Apply IAM conditional policy enforcing aws:MultiFactorAuthPresent.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #10b981;">INFO</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-2.1.1</td>
+                <td style="padding: 12px;"><strong>S3 Bucket Server-Side Encryption at Rest</strong><br><small style="color:#64748b;">S3</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">s3://fintech-core-prod-database-backups</td>
+                <td style="padding: 12px; font-weight: bold; color: #10b981;">PASS</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">Encryption algorithm: aws:kms<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Maintain existing configuration.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #f97316;">HIGH</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-2.1.5</td>
+                <td style="padding: 12px;"><strong>S3 Block Public Access Enforcement</strong><br><small style="color:#64748b;">S3</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">s3://company-public-assets-static-cdn</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">BlockPublicAccess: False (Potential public data leakage)<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Enable S3 Block Public Access (all 4 flags) via AWS Console or CLI.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #10b981;">INFO</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-2.1.1</td>
+                <td style="padding: 12px;"><strong>S3 Bucket Server-Side Encryption at Rest</strong><br><small style="color:#64748b;">S3</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">s3://company-public-assets-static-cdn</td>
+                <td style="padding: 12px; font-weight: bold; color: #10b981;">PASS</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">Encryption algorithm: AES256<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Maintain existing configuration.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #f97316;">HIGH</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-2.1.1</td>
+                <td style="padding: 12px;"><strong>S3 Bucket Server-Side Encryption at Rest</strong><br><small style="color:#64748b;">S3</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">s3://internal-compliance-audit-logs-2026</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">Encryption: None (Violates data confidentiality standard)<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Enable default bucket encryption with AES256 or AWS KMS key.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">CRITICAL</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-5.2</td>
+                <td style="padding: 12px;"><strong>Unrestricted Remote Management Ingress (SSH)</strong><br><small style="color:#64748b;">VPC/EC2</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">bastion-host-dmz-sg (sg-01a4bc89ef0123456)</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">0.0.0.0/0 allowed on port 22/tcp (Brute force target)<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Restrict inbound rules to trusted bastion IP or utilize AWS SSM Session Manager.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">CRITICAL</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-5.2</td>
+                <td style="padding: 12px;"><strong>Unrestricted Remote Management Ingress (RDP)</strong><br><small style="color:#64748b;">VPC/EC2</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">legacy-win-rdp-sg (sg-09948271635489012)</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">0.0.0.0/0 allowed on port 3389/tcp<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Remove 0.0.0.0/0 ingress; restrict to corporate gateway CIDRs.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #f97316;">HIGH</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-2.2.1</td>
+                <td style="padding: 12px;"><strong>EBS Volume Encryption at Rest</strong><br><small style="color:#64748b;">EBS</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">EBS Volume vol-0fedcba9876543210</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">Volume vol-0fedcba9876543210 size: 500GB; Encrypted: False<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Enable default EBS encryption across account region and re-encrypt root/data volumes.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">CRITICAL</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-2.3.1</td>
+                <td style="padding: 12px;"><strong>RDS Database Internet Public Accessibility</strong><br><small style="color:#64748b;">RDS</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">RDS Instance dev-analytics-reporting-db</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">Database dev-analytics-reporting-db is exposed publicly on internet<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Disable public accessibility flag; place instance in isolated DB subnet group.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #f97316;">HIGH</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-2.3.1</td>
+                <td style="padding: 12px;"><strong>RDS Storage Volume Encryption at Rest</strong><br><small style="color:#64748b;">RDS</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">RDS Instance dev-analytics-reporting-db</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">StorageEncrypted: False<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Migrate database to encrypted storage volume using AWS KMS.</span></td>
+            </tr>
+            
+            <tr style="border-bottom: 1px solid #1e293b;">
+                <td style="padding: 12px; font-weight: bold; color: #eab308;">MEDIUM</td>
+                <td style="padding: 12px; font-family: monospace; color: #93c5fd;">CIS-2.3.2</td>
+                <td style="padding: 12px;"><strong>RDS Automated Backup Retention Period</strong><br><small style="color:#64748b;">RDS</small></td>
+                <td style="padding: 12px; font-family: monospace; color: #cbd5e1;">RDS Instance dev-analytics-reporting-db</td>
+                <td style="padding: 12px; font-weight: bold; color: #ef4444;">FAIL</td>
+                <td style="padding: 12px; font-size: 12px; color: #cbd5e1;">Retention period: 0 days (Requires >= 7 days)<br><span style="color:#38bdf8;"><strong>Remediation:</strong> Set automated backup retention window to at least 7-14 days.</span></td>
+            </tr>
+            
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
